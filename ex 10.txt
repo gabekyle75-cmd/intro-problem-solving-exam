@@ -1,0 +1,110 @@
+Exercise 10. Menu-Driven Program
+Write a menu-driven program in pseudocode that allows a user to calculate the areas of
+different shapes. The program should display a menu with the following options:
+1. Calculate the area of a circle (prompt for the radius; use π ≈ 3.14159).
+2. Calculate the area of a rectangle (prompt for length and width).
+3. Calculate the area of a triangle (prompt for base and height).
+4. Exit the program.
+Use a loop so that the menu continues to display until the user chooses to exit. Validate
+that the user enters a valid menu choice (1–4). You should use modules and/or functions
+for the individual calculations to keep your code tidy.
+
+START
+
+DECLARE choice AS INTEGER
+DECLARE radius, length, width, base, height AS REAL
+DECLARE area AS REAL
+
+SET choice = 0
+
+WHILE choice != 4
+
+DISPLAY "AREA CALCULATOR"
+DISPLAY "1. Calculate the area of a circle"
+DISPLAY "2. Calculate the area of a rectangle"
+DISPLAY "3. Calculate the area of a triangle"
+DISPLAY "4. Exit"
+DISPLAY "Enter your choice (1-4): "
+INPUT choice
+
+IF choice = 1 THEN
+
+DISPLAY "Enter the radius of the circle: "
+INPUT radius
+
+SET area = CalculateCircleArea(radius)
+
+DISPLAY "Area of the circle: ", FORMAT(area, 2)
+
+ELSE IF choice = 2 THEN
+
+DISPLAY "Enter the length of the rectangle: "
+INPUT length
+
+DISPLAY "Enter the width of the rectangle: "
+INPUT width
+
+SET area = CalculateRectangleArea(length, width)
+
+DISPLAY "Area of the rectangle: ", FORMAT(area, 2)
+
+ELSE IF choice = 3 THEN
+
+DISPLAY "Enter the base of the triangle: "
+INPUT base
+
+DISPLAY "Enter the height of the triangle: "
+INPUT height
+
+SET area = CalculateTriangleArea(base, height)
+
+DISPLAY "Area of the triangle: ", FORMAT(area, 2)
+
+ELSE IF choice = 4 THEN
+
+DISPLAY "Thank you for using the Area Calculator!"
+
+ELSE
+
+DISPLAY "Invalid choice. Please enter a number from 1 to 4."
+
+SET choice = 0
+
+END IF
+
+END WHILE
+
+END
+
+
+FUNCTION CalculateCircleArea(radius)
+
+DECLARE area AS REAL
+
+SET area = 3.14159 * radius * radius
+
+RETURN area
+
+END FUNCTION
+
+
+FUNCTION CalculateRectangleArea(length, width)
+
+DECLARE area AS REAL
+
+SET area = length * width
+
+RETURN area
+
+END FUNCTION
+
+
+FUNCTION CalculateTriangleArea(base, height)
+
+DECLARE area AS REAL
+
+SET area = (base * height) / 2
+
+RETURN area
+
+END FUNCTION

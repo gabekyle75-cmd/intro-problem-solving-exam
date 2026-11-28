@@ -1,0 +1,40 @@
+Exercise 7. Files
+Write a program in pseudocode that processes a file of student names. Assume a text file
+named "classlist.txt" already exists and contains one student name per line.
+• Open the file and read the names (store them in an array if desired, or process them
+sequentially).
+• Count the total number of students in the file.
+• Create a new file named "roster.txt".
+• Write a header line "Class Roster" to the new file, followed by each student name
+converted to uppercase, one name per line.
+• Display the total number of students to the screen.
+
+START
+
+DECLARE studentName AS STRING
+DECLARE studentCount AS INTEGER
+
+SET studentCount = 0
+
+OPEN "classlist.txt" FOR INPUT
+
+OPEN "roster.txt" FOR OUTPUT
+
+WRITE "Class Roster" TO roster.txt
+
+WHILE NOT EOF(classlist.txt)
+
+READ studentName FROM classlist.txt
+
+SET studentCount = studentCount + 1
+
+WRITE UPPERCASE(studentName) TO roster.txt
+
+END WHILE
+
+CLOSE classlist.txt
+CLOSE roster.txt
+
+DISPLAY "Total number of students: ", studentCount
+
+END

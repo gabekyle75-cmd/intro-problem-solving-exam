@@ -1,0 +1,24 @@
+Exercise 5. Input Validation
+Write a program in pseudocode that asks the user to enter a valid course number. A valid
+course number must be an integer between 1000 and 9999 (inclusive) and must be even.
+Use a validation loop to repeatedly prompt the user until a valid course number is entered.
+Once a valid number is entered, display a confirmation message that includes the course
+number.
+
+START
+
+DECLARE courseNumber AS INTEGER
+
+DISPLAY "Enter a course number between 1000 and 9999: "
+INPUT courseNumber
+
+WHILE courseNumber < 1000 OR courseNumber > 9999 OR courseNumber MOD 2 != 0
+
+DISPLAY "Invalid course number. Please enter an even number between 1000 and 9999: "
+INPUT courseNumber
+
+END WHILE
+
+DISPLAY "Valid course number entered: ", courseNumber
+
+END

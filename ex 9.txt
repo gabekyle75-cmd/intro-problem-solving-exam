@@ -1,0 +1,101 @@
+Exercise 9. Object-Oriented Programming
+Design an object-oriented solution for a simple InventoryItem class. The class should
+include:
+• Attributes: itemName (string), quantity (integer), price (real number).
+• A constructor that accepts and initializes the three attributes.
+• Accessor methods (getters) for each attribute.
+• A mutator method (setter) for quantity.
+• A method named calculateValue that returns the total value (quantity × price).
+• A method named displayItem that displays the item name, quantity, price, and
+calculated value.
+6
+Write the pseudocode for the InventoryItem class. Then write a main program (or module)
+that:
+• Creates two InventoryItem objects with sample data.
+• Calls displayItem on each.
+• Changes the quantity of one item and displays it again.
+
+CLASS InventoryItem
+
+DECLARE itemName AS STRING
+DECLARE quantity AS INTEGER
+DECLARE price AS REAL
+
+CONSTRUCTOR InventoryItem(itemName, quantity, price)
+
+SET this.itemName = itemName
+SET this.quantity = quantity
+SET this.price = price
+
+END CONSTRUCTOR
+
+
+METHOD getItemName()
+
+RETURN itemName
+
+END METHOD
+
+
+METHOD getQuantity()
+
+RETURN quantity
+
+END METHOD
+
+
+METHOD getPrice()
+
+RETURN price
+
+END METHOD
+
+
+METHOD setQuantity(newQuantity)
+
+SET quantity = newQuantity
+
+END METHOD
+
+
+METHOD calculateValue()
+
+RETURN quantity * price
+
+END METHOD
+
+
+METHOD displayItem()
+
+DISPLAY "Item Name: ", itemName
+DISPLAY "Quantity: ", quantity
+DISPLAY "Price: $", FORMAT(price, 2)
+DISPLAY "Total Value: $", FORMAT(calculateValue(), 2)
+
+END METHOD
+
+END CLASS
+
+
+START MAIN PROGRAM
+
+DECLARE item1, item2 AS InventoryItem
+
+CREATE item1 = InventoryItem("Laptop", 5, 750.00)
+
+CREATE item2 = InventoryItem("Keyboard", 10, 25.00)
+
+DISPLAY "First Inventory Item:"
+CALL item1.displayItem()
+
+DISPLAY "Second Inventory Item:"
+CALL item2.displayItem()
+
+DISPLAY "Changing the quantity of the Laptop..."
+
+CALL item1.setQuantity(8)
+
+DISPLAY "Updated Inventory Item:"
+CALL item1.displayItem()
+
+END MAIN PROGRAM

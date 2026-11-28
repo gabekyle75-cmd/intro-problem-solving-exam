@@ -1,0 +1,56 @@
+Exercise 6. Arrays
+Write a program in pseudocode that manages a list of product prices. The program should:
+• Declare an array capable of holding 10 real numbers (prices).
+• Use a loop to prompt the user to enter the 10 prices.
+• Find and display the highest price and the lowest price.
+• Calculate and display the average price.
+• Display all of the prices that are greater than the average.
+
+START
+
+DECLARE prices[10] AS REAL
+DECLARE highestPrice, lowestPrice, total, average AS REAL
+
+SET total = 0
+
+FOR counter = 0 TO 9
+
+DISPLAY "Enter product price: "
+INPUT prices[counter]
+
+SET total = total + prices[counter]
+
+END FOR
+
+SET highestPrice = prices[0]
+SET lowestPrice = prices[0]
+
+FOR counter = 0 TO 9
+
+IF prices[counter] > highestPrice THEN
+SET highestPrice = prices[counter]
+END IF
+
+IF prices[counter] < lowestPrice THEN
+SET lowestPrice = prices[counter]
+END IF
+
+END FOR
+
+SET average = total / 10
+
+DISPLAY "Highest Price: $", FORMAT(highestPrice, 2)
+DISPLAY "Lowest Price: $", FORMAT(lowestPrice, 2)
+DISPLAY "Average Price: $", FORMAT(average, 2)
+
+DISPLAY "Prices greater than the average: "
+
+FOR counter = 0 TO 9
+
+IF prices[counter] > average THEN
+DISPLAY "$", FORMAT(prices[counter], 2)
+END IF
+
+END FOR
+
+END

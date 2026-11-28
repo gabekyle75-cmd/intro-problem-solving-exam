@@ -1,0 +1,74 @@
+Exercise 8. Files
+Write a program in pseudocode that analyzes a user-entered phrase. The program should:
+• Prompt the user to enter a sentence or phrase.
+• Count and display the number of characters in the phrase, excluding spaces.
+• Count and display the number of words in the phrase.
+• Determine whether the phrase is a palindrome when spaces are ignored and case is
+ignored (e.g., "Racecar" is a palindrome). Display a message indicating yes or no.
+o A palindrome is any word, number, phrase, name, or sequence of characters
+that reads the same backward as forward, ignoring spaces, punctuation, and
+capitalization.
+
+START
+
+DECLARE phrase AS STRING
+DECLARE currentCharacter AS STRING
+DECLARE characterCount, wordCount AS INTEGER
+DECLARE normalizedPhrase AS STRING
+DECLARE isWord AS BOOLEAN
+DECLARE isPalindrome AS BOOLEAN
+
+SET characterCount = 0
+SET wordCount = 0
+SET normalizedPhrase = ""
+SET isWord = FALSE
+
+DISPLAY "Enter a sentence or phrase: "
+INPUT phrase
+
+FOR counter = 1 TO LENGTH(phrase)
+
+SET currentCharacter = SUBSTRING(phrase, counter, 1)
+
+IF currentCharacter != " " THEN
+SET characterCount = characterCount + 1
+END IF
+
+IF currentCharacter != " " AND isWord = FALSE THEN
+SET wordCount = wordCount + 1
+SET isWord = TRUE
+ ELSE
+IF currentCharacter = " " THEN
+SET isWord = FALSE
+END IF
+END IF
+
+IF IS LETTER(currentCharacter) OR IS DIGIT(currentCharacter) THEN
+SET normalizedPhrase = normalizedPhrase + UPPERCASE(currentCharacter)
+END IF
+
+END FOR
+
+SET isPalindrome = TRUE
+
+FOR counter = 1 TO LENGTH(normalizedPhrase) / 2
+
+IF SUBSTRING(normalizedPhrase, counter, 1) !=
+SUBSTRING(normalizedPhrase, LENGTH(normalizedPhrase) - counter + 1, 1) THEN
+
+SET isPalindrome = FALSE
+
+END IF
+
+END FOR
+
+DISPLAY "Number of characters (excluding spaces): ", characterCount
+DISPLAY "Number of words: ", wordCount
+
+IF isPalindrome = TRUE THEN
+DISPLAY "The phrase is a palindrome."
+ ELSE
+DISPLAY "The phrase is not a palindrome."
+END IF
+
+END

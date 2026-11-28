@@ -1,0 +1,77 @@
+Exercise 4. Modules and Functions
+Design a modular program that calculates the monthly payment on a loan. Create the
+following modules/functions:
+• A main module that calls the others and controls the flow.
+• A module to get the loan amount, annual interest rate (as a percent), and number of
+years from the user.
+• A function that calculates the monthly payment. You may use the standard loan
+payment formula (Google this!) or describe the calculation steps. The monthly
+interest rate is the annual rate divided by 12, and the number of payments is years ×
+12.
+• A module to display the monthly payment formatted as currency
+
+START
+
+CALL Main
+
+END
+
+
+MODULE Main
+
+DECLARE loanAmount, annualRate AS REAL
+DECLARE years AS INTEGER
+DECLARE monthlyPayment AS REAL
+
+CALL GetLoanInfo(loanAmount, annualRate, years)
+
+SET monthlyPayment = CalculateMonthlyPayment(loanAmount, annualRate, years)
+
+CALL DisplayPayment(monthlyPayment)
+
+END MODULE
+
+
+MODULE GetLoanInfo(loanAmount, annualRate, years)
+
+DISPLAY "Enter the loan amount: "
+INPUT loanAmount
+
+DISPLAY "Enter the annual interest rate (percent): "
+INPUT annualRate
+
+DISPLAY "Enter the number of years: "
+INPUT years
+
+END MODULE
+
+
+FUNCTION CalculateMonthlyPayment(loanAmount, annualRate, years)
+
+DECLARE monthlyRate, numberOfPayments, payment AS REAL
+
+SET monthlyRate = (annualRate / 100) / 12
+
+SET numberOfPayments = years * 12
+
+IF monthlyRate = 0 THEN
+
+SET payment = loanAmount / numberOfPayments
+
+ELSE
+
+SET payment = loanAmount * monthlyRate /
+(1 - (1 + monthlyRate) ^ (-numberOfPayments))
+
+END IF
+
+RETURN payment
+
+END FUNCTION
+
+
+MODULE DisplayPayment(monthlyPayment)
+
+DISPLAY "Your monthly loan payment is: $", FORMAT(monthlyPayment, 2)
+
+END MODULE

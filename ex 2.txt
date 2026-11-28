@@ -1,0 +1,43 @@
+Exercise 2. Decision Structures and Boolean Logic
+Write a program in pseudocode that determines whether a student qualifies for a
+scholarship. To qualify, the student must have a GPA of at least 3.5 AND either a SAT score
+of at least 1200 or an ACT score of at least 25. The program should:
+• Prompt the user for the GPA, SAT score, and ACT score.
+o Note: If the user did not take the SAT or the ACT, they should be told to enter a
+0 as the score.
+• Use decision structures and Boolean logic to determine eligibility.
+• Display the entered scores and a message indicating whether the student qualifies
+or does not qualify.
+
+START
+
+DECLARE GPA AS REAL
+DECLARE SATscore AS INTEGER
+DECLARE ACTscore AS INTEGER
+
+DISPLAY "Enter your GPA: "
+INPUT GPA
+
+DISPLAY "Enter your SAT score (enter 0 if not taken): "
+INPUT SATscore
+
+DISPLAY "Enter your ACT score (enter 0 if not taken): "
+INPUT ACTscore
+
+IF GPA >= 3.5 AND (SATscore >= 1200 OR ACTscore >= 25) THEN
+
+DISPLAY "GPA: ", GPA
+DISPLAY "SAT Score: ", SATscore
+DISPLAY "ACT Score: ", ACTscore
+DISPLAY "Congratulations! You qualify for the scholarship."
+
+   ELSE
+
+DISPLAY "GPA: ", GPA
+DISPLAY "SAT Score: ", SATscore
+DISPLAY "ACT Score: ", ACTscore
+DISPLAY "You do not qualify for the scholarship."
+
+END IF
+
+END

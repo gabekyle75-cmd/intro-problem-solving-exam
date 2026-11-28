@@ -1,0 +1,40 @@
+Exercise 3. Repetition Structures
+Write a program in pseudocode that helps a teacher calculate the average score for a class.
+The program should:
+• Prompt the user for the number of students in the class.
+• Use a loop to prompt for each student's score (assume scores are between 0 and
+100).
+• Calculate and display the average score.
+• Also count and display the number of students who scored 90 or above.
+
+START
+
+DECLARE numberOfStudents AS INTEGER
+DECLARE studentScore, totalScore, averageScore AS REAL
+DECLARE countA AS INTEGER
+
+SET totalScore = 0
+SET countA = 0
+
+DISPLAY "Enter the number of students in the class: "
+INPUT numberOfStudents
+
+FOR counter = 1 TO numberOfStudents
+
+DISPLAY "Enter student score: "
+INPUT studentScore
+
+SET totalScore = totalScore + studentScore
+
+IF studentScore >= 90 THEN
+SET countA = countA + 1
+END IF
+
+END FOR
+
+SET averageScore = totalScore / numberOfStudents
+
+DISPLAY "Class Average: ", FORMAT(averageScore, 2)
+DISPLAY "Number of students scoring 90 or above: ", countA
+
+END

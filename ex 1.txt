@@ -1,0 +1,30 @@
+Exercise 1. Input, Processing, and Output
+Write a program in pseudocode that calculates the total cost of items purchased at a store.
+The program should:
+• Prompt the user for the number of items.
+• Prompt the user for the price per item.
+• Calculate the subtotal (number of items × price per item).
+• Calculate the sales tax (8% of the subtotal).
+• Calculate the total (subtotal + sales tax).
+• Display the subtotal, sales tax amount, and total, formatted as currency (e.g., with
+two decimal places).
+
+START
+
+DECLARE numberOfItems AS INT
+DECLARE pricePerItems, subTotal, salesTax, total AS REAL
+
+DISPLAY “Enter the number of items purchased: “
+INPUT pricePerItem
+
+SET subtotal = numberOfItems * pricePerItem
+
+SET salesTax = subtotal * 0.08
+
+SET total = subtotal + salesTax
+
+DISPLAY “Subtotal: $”, FORMAT(subtotal, 2)
+DISPLAY “Sales Tax: $”, FORMAT(salesTax, 2)
+DISPLAY “Total: $”, FORMAT(total, 2)
+
+END
